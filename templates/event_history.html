@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Detection Log{% endblock %}
+
+{% block content %}
+    <h2>📜 Detection Log / Event History</h2>
+    <p class="text-muted">Every detected change in the toolboard's state is logged here.</p>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Time</th>
+                    <th>Slot</th>
+                    <th>Expected Tool</th>
+                    <th>Detected Tool</th>
+                    <th>State (0-3)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.time }}</td>
+                    <td>{{ log.slot }}</td>
+                    <td>{{ log.expected|capitalize }}</td>
+                    <td>{{ log.detected|capitalize }}</td>
+                    <td>{{ log.state }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if log.state == 1 %}bg-success
+                            {% elif log.state == 2 %}bg-danger
+                            {% elif log.state == 3 %}bg-warning
+                            {% else %}bg-secondary
+                            {% endif %}">
+                            {{ log.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">No detection events recorded yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}

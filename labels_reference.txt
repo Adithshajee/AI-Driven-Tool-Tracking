@@ -1,0 +1,12 @@
+0 bolt_nut
+1 trimmer
+2 scissor
+3 loosener
+4 tester
+5 spanner
+6 bolt_nut_slot
+7 trimmer_slot
+8 scissor_slot
+9 loosener_slot
+10 tester_slot
+11 spanner_slot

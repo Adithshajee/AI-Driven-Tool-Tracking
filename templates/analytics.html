@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Tool Statistics & Analytics{% endblock %}
+
+{% block content %}
+    <h2>📊 Tool Statistics & Analytics Panel</h2>
+    <p class="text-muted">Performance evaluation and usage patterns based on historical log data.</p>
+    
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header bg-danger text-white">Most Frequently Misplaced Tools (Placeholder)</div>
+                <div class="card-body"><canvas id="misplacedChart"></canvas></div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header bg-warning text-dark">Tools Missing the Most (Placeholder)</div>
+                <div class="card-body"><canvas id="missingChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header bg-primary text-white">Detection Accuracy (from Validation Data)</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Precision:</strong> {{ metrics.Precision }}</li>
+                    <li class="list-group-item"><strong>Recall:</strong> {{ metrics.Recall }}</li>
+                    <li class="list-group-item"><strong>mAP50:</strong> {{ metrics.mAP50 }}</li>
+                    <li class="list-group-item"><strong>Inference FPS:</strong> {{ metrics.FPS }}</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header bg-secondary text-white">Heatmap of Problematic Slots (Placeholder)</div>
+                <div class="card-body">
+                    <p>Based on log data, the most problematic slots are typically those requiring precise alignment or containing small tools.</p>
+                    <p><em>Implement charting library (e.g., Chart.js) integration here for visual data.</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Placeholder data for charts
+    const chartData = {
+        labels: ['Trimmer', 'Spanner', 'Loosener', 'Scissor'],
+        datasets: [{
+            label: 'Times Misplaced',
+            data: [15, 8, 5, 3],
+            backgroundColor: ['#dc3545', '#dc3545', '#dc3545', '#dc3545'],
+            borderWidth: 1
+        }]
+    };
+    
+    const missingData = {
+        labels: ['Bolt & Nut', 'Tester', 'Trimmer'],
+        datasets: [{
+            label: 'Times Missing',
+            data: [10, 7, 5],
+            backgroundColor: ['#ffc107', '#ffc107', '#ffc107'],
+            borderWidth: 1
+        }]
+    };
+
+    new Chart(document.getElementById('misplacedChart'), {
+        type: 'bar',
+        data: chartData,
+        options: { responsive: true, scales: { y: { beginAtZero: true } } }
+    });
+    
+    new Chart(document.getElementById('missingChart'), {
+        type: 'bar',
+        data: missingData,
+        options: { responsive: true, scales: { y: { beginAtZero: true } } }
+    });
+</script>
+{% endblock %}

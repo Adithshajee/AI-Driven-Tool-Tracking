@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Toolboard Map{% endblock %}
+
+{% block content %}
+    <h2>🗺️ Toolboard Map / Slot Visualization</h2>
+    <p class="text-muted">A clear, slot-by-slot view of the tool inventory status based on the last detection.</p>
+    
+    <div class="row">
+        {% for tool_cls, slot_data in summary.tool_slots.items() %}
+            {% set slot_id = tool_cls + 6 %}
+            {% set status_class = 'bg-success' if slot_data.status_code == 1 else ('bg-danger' if slot_data.status_code == 2 else ('bg-warning' if slot_data.status_code == 3 else 'bg-secondary')) %}
+            
+            <div class="col-md-4 mb-4">
+                <div class="card shadow h-100">
+                    <div class="card-header text-white {{ status_class }}">
+                        Slot #{{ slot_id }}
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Expected Tool:</strong> {{ slot_data.expected_tool|capitalize }}</p>
+                        <p><strong>Detected Tool:</strong> {{ slot_data.detected_tool|capitalize }}</p>
+                        <p><strong>Status:</strong> 
+                            <span class="badge {{ status_class }}">{{ slot_data.status }}</span>
+                        </p>
+                        <p class="text-muted small">State Code: {{ slot_data.status_code }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+{% endblock %}
